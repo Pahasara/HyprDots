@@ -1,21 +1,20 @@
 /* github.com/pahasara/HyprDots */
 
-@define-color background rgba(12, 12, 12, 0.7);
-@define-color bg-module rgba(12, 12, 12, 0.2);
-@define-color bg-tray rgba(67, 67, 69, 0.0);
+/* theme: hacker — Phosphor green on black. */
 
-@define-color active #00f041;
-
-@define-color foreground rgba(0, 245, 70, 1.0);
-@define-color fg-module rgba(240, 255, 250, 1.0);
-@define-color fg-alt rgba(185, 205, 190, 1.0);
-@define-color fg-blink rgba(230, 255, 245, 1.0);
-@define-color fg-persist rgba(120, 130, 125, 1.0);
-
-@define-color border rgba(40, 60, 40, 1.0);
-@define-color border-module rgba(0, 200, 50, 0.8);
-@define-color border-alt rgba(24, 27, 25, 1.0);
-
-@define-color separator rgba(50, 230, 102, 1.0);
-@define-color warning rgba(230, 150, 50, 1.0);
-@define-color critical rgba(255, 30, 20, 1.0);
+@define-color surface      #020A04;  /* opaque base: tooltips, menus */
+@define-color bar-bg       rgba(2, 10, 4, 0.74);  /* bar fill, keep alpha > 0.1 so the blur applies */
+@define-color pill-bg      rgba(0, 255, 85, 0.07);  /* module / workspace-strip fill */
+@define-color pill-hover   rgba(0, 255, 85, 0.19);  /* hover fill */
+@define-color accent       #00FF55;  /* gradient start (active border, active workspace) */
+@define-color accent-2     #00B83A;  /* gradient end */
+@define-color on-accent    #06101C;  /* text on the accent gradient */
+@define-color on-accent-2  #06101C;  /* text on a solid accent-2 block */
+@define-color fg           #B8FFCB;  /* primary text */
+@define-color fg-dim       #5FD181;  /* secondary text */
+@define-color fg-mute      #2F7A48;  /* inactive / empty */
+@define-color line         rgba(0, 255, 85, 0.28);  /* bar and window borders (inactive-border tone) */
+@define-color line-soft    rgba(0, 255, 85, 0.168);  /* inner dividers */
+@define-color ok           #00FF55;  /* charging, healthy */
+@define-color warn         #E8FF3A;  /* battery low, disk low, urgent */
+@define-color crit         #FF3B3B;  /* battery / disk critical */

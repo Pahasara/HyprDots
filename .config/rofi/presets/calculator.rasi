@@ -1,5 +1,6 @@
-//  Source: https://github.com/sejjy/hyprrice
-//  Modified: https://github.com/pahasara/hyprdots
+// github.com/pahasara/HyprDots
+// Source: https://github.com/sejjy/hyprrice
+// calculator
 
 configuration {
     font: "Ubuntu Nerd Font 13";
@@ -7,62 +8,64 @@ configuration {
 
 @theme "theme"
 
-/* Window */
+* {
+    background-color: transparent;
+}
+
 window {
     width: 420px;
     border: 2px;
     border-radius: 16px;
     border-color: @main-br;
-    background-color: @main-bg;
+    background-color: @bg;
     children: [ mainbox ];
 }
 
 mainbox {
     spacing: 8px;
     padding: 0 8px 8px 8px;
-    background-color: inherit;
+    background-color: transparent;
     text-color: @main-fg;
     children: [ textbox-custom, inputbar, message ];
 }
 
-/* Header */
 textbox-custom {
     font: "Ubuntu Nerd Font Bold 11";
     border: 0 0 2px 0;
-    border-color: @main-br;
+    border-color: @input-br;
     horizontal-align: 0.5;
     vertical-align: 0.5;
-    padding: 8px 0;
+    padding: 9px 0;
     margin: 0 -8px 0 -8px;
     expand: false;
     background-color: @main-bg;
-    text-color: @main-fg;
-    content: "󰦣  Calculator";
+    text-color: @accent;
+    content: "  Calculator";
 }
 
-/* Input */
 inputbar {
-    border-radius: 6px;
+    border: 2px;
+    border-color: @input-br;
+    border-radius: 10px;
     background-color: @input-bg;
-    text-color: inherit;
+    text-color: @main-fg;
     children: [ entry ];
 }
 
 entry {
     horizontal-align: 1;
     vertical-align: 0.5;
-    padding: 8px 12px;
+    padding: 9px 14px;
     cursor: text;
     placeholder: "Type an expression…";
-    placeholder-color: @main-fg;
-    background-color: inherit;
-    text-color: inherit;
+    placeholder-color: @mute;
+    background-color: transparent;
+    text-color: @main-fg;
 }
 
-/* Output */
 message {
     padding: 0;
-    border-radius: 6px;
+    border-radius: 10px;
     background-color: @main-bg;
     text-color: @main-fg;
 }
@@ -71,7 +74,7 @@ textbox {
     font: "Ubuntu Nerd Font Bold 14";
     horizontal-align: 1;
     vertical-align: 0.5;
-    padding: 8px 12px;
-    background-color: inherit;
+    padding: 9px 14px;
+    background-color: transparent;
     text-color: @cyan;
 }

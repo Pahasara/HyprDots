@@ -1,38 +1,103 @@
 #!/bin/bash
 set -e
-## This script allows switching Waybar layouts and themes dynamically.
+## Switch Waybar layout + theme, and keep Rofi, Hyprland and Hyprlock on the same theme.
 ## Author: Pahasara Dewnith (https://github.com/Pahasara)
+##
+## Usage: waymod <preset> [theme]   layout and theme
+##        waymod <theme>            theme only, keeps the current layout
+##   no theme given -> keeps the active theme (the zen toggle never resets it)
+## Hyprland reads the theme from ~/.cache/waybar/current_theme (core/theme.lua) and is
+## reloaded only when the theme actually changes.
 
-PRESET_DIR="$HOME/.config/waybar/presets"
-WAYBAR_CONFIG="$HOME/.config/waybar/config.jsonc"
-WAYBAR_STYLE="$HOME/.config/waybar/style.css"
-WAYBAR_SCRIPT="$HOME/.config/waybar/waybar.sh"
-STATE_FILE="$HOME/.cache/waybar/current_preset"
+WAYBAR_DIR="$HOME/.config/waybar"
+PRESET_DIR="$WAYBAR_DIR/presets"
+THEME_DIR="$WAYBAR_DIR/themes"
+WAYBAR_CONFIG="$WAYBAR_DIR/config.jsonc"
+WAYBAR_STYLE="$WAYBAR_DIR/style.css"
+WAYBAR_SCRIPT="$WAYBAR_DIR/waybar.sh"
+ROFI_THEME="$HOME/.config/rofi/theme.rasi"
+ROFI_THEME_DIR="$HOME/.config/rofi/themes"
+LOCK_THEME_DIR="$HOME/.config/hypr/lock-themes"
+LOCK_ACTIVE="$HOME/.config/hypr/lock-theme.conf"
+STATE_DIR="$HOME/.cache/waybar"
+STATE_FILE="$STATE_DIR/current_preset"
+THEME_STATE="$STATE_DIR/current_theme"
 
-# Define valid presets
-VALID_PRESETS=("top" "top-modern" "top-roman" "top-rule" "stylish" "bottom" "float" "dock" "slant" "side")
+# Presets and themes are whatever exists on disk, no list to keep in sync
+list_presets() { find "$PRESET_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | paste -sd'|'; }
+list_themes() { find "$THEME_DIR" -maxdepth 1 -name '*.css' -printf '%f\n' | sed 's/\.css$//' | sort | paste -sd'|'; }
 
-# Check if the given preset is valid
-if [[ ! " ${VALID_PRESETS[*]} " =~ " $1 " ]]; then
-    echo "Invalid preset: $1"
-    echo "Usage: $0 {top|top-modern|top-roman|top-rule|stylish|bottom|float|dock|slant|side} [theme]"
+usage() {
+    echo "Usage: $0 {$(list_presets)} [{$(list_themes)}]"
     exit 1
+}
+
+preset="$1"
+theme="$2"
+
+# Theme active before this run, to know whether Hyprland needs a reload
+old_theme=""
+[[ -f "$THEME_STATE" ]] && old_theme="$(<"$THEME_STATE")"
+
+# Shortcut: `waymod sakura` changes the theme only and keeps the current preset
+if [[ -n "$preset" && -z "$theme" && ! -f "$PRESET_DIR/$preset/config.jsonc" && -f "$THEME_DIR/$preset.css" ]]; then
+    theme="$preset"
+    preset="top"
+    [[ -f "$STATE_FILE" ]] && preset="$(<"$STATE_FILE")"
+fi
+
+if [[ -z "$preset" || ! -f "$PRESET_DIR/$preset/config.jsonc" || ! -f "$PRESET_DIR/$preset/style.css" ]]; then
+    [[ -n "$preset" ]] && echo "Invalid preset: $preset"
+    usage
+fi
+
+# No theme given: keep the active one (state file first, then whatever style.css imports)
+if [[ -z "$theme" ]]; then
+    if [[ -f "$THEME_STATE" ]]; then
+        theme="$(<"$THEME_STATE")"
+    elif [[ -f "$WAYBAR_STYLE" ]]; then
+        theme="$(sed -n 's|.*@import url("themes/\(.*\)\.css");.*|\1|p' "$WAYBAR_STYLE" | head -n1)"
+    fi
+fi
+
+if [[ -n "$theme" && ! -f "$THEME_DIR/$theme.css" ]]; then
+    echo "Invalid theme: $theme"
+    usage
 fi
 
 # Apply the selected preset
-cp "$PRESET_DIR/$1/config.jsonc" "$WAYBAR_CONFIG"
-cp "$PRESET_DIR/$1/style.css" "$WAYBAR_STYLE"
-echo "Config switched to: $1"
+cp "$PRESET_DIR/$preset/config.jsonc" "$WAYBAR_CONFIG"
+cp "$PRESET_DIR/$preset/style.css" "$WAYBAR_STYLE"
+echo "Config switched to: $preset"
 
-# Apply theme if provided
-if [[ -n "$2" ]]; then
-    sed -i "s|@import url(\"themes/.*\.css\");|@import url(\"themes/$2.css\");|" "$WAYBAR_STYLE"
-    echo "Theme switched to: $2"
+# Apply the theme (presets ship with a default import on line 3, swap it)
+if [[ -n "$theme" ]]; then
+    sed -i "s|@import url(\"themes/.*\.css\");|@import url(\"themes/$theme.css\");|" "$WAYBAR_STYLE"
+    echo "Theme switched to: $theme"
+
+    # Rofi uses the same theme names, so keep the menus matching the bar
+    if [[ -f "$ROFI_THEME" && -f "$ROFI_THEME_DIR/$theme.rasi" ]]; then
+        sed -i "s|^@theme \".*\"|@theme \"$theme\"|" "$ROFI_THEME"
+        echo "Rofi theme switched to: $theme"
+    fi
 fi
 
-# Record state: this is now the single source of truth for "what preset is active"
-mkdir -p "$(dirname "$STATE_FILE")"
-printf '%s\n' "$1" > "$STATE_FILE"
+# Hyprlock sources lock-theme.conf each time it starts, so a copy is all it needs
+if [[ -n "$theme" && -f "$LOCK_THEME_DIR/$theme.conf" ]]; then
+    cp "$LOCK_THEME_DIR/$theme.conf" "$LOCK_ACTIVE"
+    echo "Hyprlock theme switched to: $theme"
+fi
+
+# Record state: single source of truth for what is active
+mkdir -p "$STATE_DIR"
+printf '%s\n' "$preset" > "$STATE_FILE"
+[[ -n "$theme" ]] && printf '%s\n' "$theme" > "$THEME_STATE"
+
+# Hyprland borders and shadows follow the theme: reload only when it changed
+if [[ -n "$theme" && "$theme" != "$old_theme" ]] && command -v hyprctl >/dev/null 2>&1; then
+    hyprctl reload 1>/dev/null 2>&1 || true
+    echo "Hyprland reloaded"
+fi
 
 # Restart Waybar
-$WAYBAR_SCRIPT 1>/dev/null 2>/dev/null &
+"$WAYBAR_SCRIPT" 1>/dev/null 2>/dev/null &

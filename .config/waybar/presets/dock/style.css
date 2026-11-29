@@ -1,203 +1,66 @@
 /* github.com/pahasara/HyprDots */
 
 @import url("themes/azure.css");
+@import url("common.css");
 
+/* dock: a small centred island at the bottom. Icons only. */
 * {
-  font-family: "JetBrainsMono Nerd Font";
-  font-size: 14.75px;
+  font-family: "JetBrainsMono Nerd Font", "CaskaydiaMono Nerd Font", monospace;
+  font-size: 14px;
   font-weight: bold;
 }
 
 window#waybar {
-  background: @transparent;
+  background: @bar-bg;
+  border: 2px solid @line;
+  border-radius: 16px;
 }
 
-#workspaces {
-  min-width: 190px;
+.modules-left {
+  padding-left: 8px;
+}
+
+.modules-right {
+  padding-right: 12px;
+}
+
+#custom-launcher {
+  font-size: 20px;
+  padding: 0 10px;
+}
+
+#custom-power {
+  font-size: 15px;
+  padding: 0 10px 0 4px;
 }
 
 #workspaces button {
-  padding: 0px;
+  padding: 0 12px;
   margin: 5px 2px;
-  min-width: 24px;
-  transition: all 0.12s cubic-bezier(0.55, -0.68, 0.48, 1.68);
-  opacity: 0.9;
-  color: @fg-persist;
-  background-color: transparent;
-}
-
-#workspaces button label {
-  font-size: 20px;
-}
-
-#workspaces button.active {
-  color: @fg-blink;
-  opacity: 0.9;
+  font-size: 17px;
+  border-radius: 11px;
 }
 
 #workspaces button.occupied {
-  color: @foreground;
+  color: @fg;
+}
+
+#workspaces button.active {
+  color: @on-accent;
+  background-image: linear-gradient(135deg, @accent, @accent-2);
 }
 
 #workspaces button.empty {
-  color: @fg-persist;
-  opacity: 0.5;
+  opacity: 0.4;
 }
 
-#workspaces button.urgent {
-  color: @warning;
-  opacity: 1;
-  transition: all 0.15s cubic-bezier(0.55, -0.68, 0.48, 1.68);
-  animation-name: blink-ws;
-  animation-duration: 1.2s;
-  animation-iteration-count: 2;
-}
-
-@keyframes blink-ws {
-  to {
-    color: transparent;
-  }
-}
-
-#center {
-  background-color: @background;
-  border: 0px solid @border-module;
-  color: @fg-module;
-  text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
-}
-
-#clock,
-#custom-date-jp,
-#custom-time-jp,
 #pulseaudio,
+#network,
 #battery {
-  padding: 0px 10px 5px 10px;
-}
-
-#workspaces {
-  text-shadow: none;
-}
-
-#idle_inhibitor,
-#workspaces {
-  border-radius: 14px 4px 15px 6px;
-}
-
-#right,
-#left {
-  background-color: @background;
-  color: @fg-module;
-  text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
-}
-
-#center {
-  padding-left: 40px;
-  padding-right: 40px;
-  border-radius: 0px 0px 45px 45px;
-}
-
-#left {
-  padding-right: 20px;
-  border-radius: 0px 2px 45px 0px;
-}
-#right {
-  padding-left: 20px;
-  border-radius: 2px 0px 0px 45px;
-}
-
-#battery icon {
-  color: red;
-}
-
-#battery.not-charging {
-  color: @foreground;
-}
-
-#battery.charging {
-  color: @foreground;
-  animation-name: blink;
-  animation-duration: 1.2s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
-@keyframes blink {
-  to {
-    color: @fg-blink;
-  }
-}
-
-#battery.warning:not(.charging) {
-  color: @warning;
-  animation-name: blink;
-  animation-duration: 0.9s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
-#battery.critical:not(.charging) {
-  color: @critical;
-  animation-name: blink;
-  animation-duration: 0.7s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
-#network {
-  font-size: 16.75px;
-  padding: 0px 13px 5px 13px;
-}
-
-#network.disconnected {
-}
-
-#idle_inhibitor {
-  font-size: 16px;
-  padding: 0px 10px 0px 8px;
-}
-
-#clock.date,
-#custom-date-jp {
-  color: @fg-alt;
-}
-
-#clock.time,
-#custom-time-jp {
   font-size: 15px;
-  font-weight: 900;
 }
 
-#idle_inhibitor.activated {
-  color: @fg-module;
-}
-
-#idle_inhibitor.deactivated {
-  color: @active;
-}
-
-#pulseaudio {
-}
-
-#pulseaudio.muted {
-}
-
-#custom-seperator {
-  color: @separator;
-}
-
-#tray {
-  padding-bottom: 5px;
-}
-
-#custom-song {
-  font-family: "CaskaydiaMono NerdFont";
-  font-style: italic;
-  font-weight: 900;
-  padding-right: 12px;
-  padding-left: 10px;
-  padding-bottom: 5px;
-  color: @foreground;
+#clock.time {
+  font-size: 15px;
+  padding: 0 4px;
 }

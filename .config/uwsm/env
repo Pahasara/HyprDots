@@ -3,6 +3,8 @@
 # ─────────────────────────────────────────────
 # Toolkit backends
 # ─────────────────────────────────────────────
+export SAL_USE_VCLPLUGIN=qt6
+
 export GDK_BACKEND=wayland
 export QT_QPA_PLATFORM=wayland
 export SDL_VIDEO_DRIVER=wayland

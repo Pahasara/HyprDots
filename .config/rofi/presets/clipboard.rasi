@@ -1,5 +1,5 @@
-//  Source: https://github.com/sejjy/hyprrice
-//  Modified: https://github.com/pahasara/hyprdots
+// github.com/pahasara/HyprDots
+// 󰅥  Clipboard dropdown (top right).
 
 configuration {
     font: "Ubuntu Nerd Font 12";
@@ -12,11 +12,10 @@ configuration {
     text-color: @main-fg;
 }
 
-/* Window */
 window {
     width: 300px;
     border: 2px;
-    border-radius: 18px;
+    border-radius: 16px;
     border-color: @main-br;
     background-color: @bg;
     children: [ mainbox ];
@@ -36,29 +35,29 @@ textbox-custom {
     border: 0 0 2px 0;
     border-color: @input-br;
     horizontal-align: 0.5;
-    padding: 8px 0;
+    padding: 9px 0;
     expand: false;
     background-color: @main-bg;
-    text-color: @main-fg;
-    content: "󰅍 Clipboard";
+    text-color: @accent;
+    content: "󰅥  Clipboard";
 }
 
 textbox-icon {
     font: "Ubuntu Nerd Font Bold 12";
-    border: 0 0 2px 0;
     horizontal-align: 0.5;
-    padding: 6px 12px 6px 16px;
+    padding: 6px 4px 6px 14px;
     expand: false;
-    content: "󱘢 ";
-    text-color: inherit;
+    content: "󱘢";
+    text-color: @accent;
 }
 
-/* Input */
 inputbar {
     margin: 8px;
-    border-radius: 6px;
-    spacing: inherit;
-    background-color: @main-bg;
+    border: 2px;
+    border-color: @input-br;
+    border-radius: 10px;
+    spacing: 0;
+    background-color: @input-bg;
     text-color: @input-fg;
     children: [ textbox-icon, entry ];
 }
@@ -71,34 +70,43 @@ prompt {
 
 entry {
     placeholder: "Search";
-    padding: 6px 0;
+    placeholder-color: @mute;
+    padding: 6px 8px 6px 0;
     cursor: text;
     background-color: inherit;
     text-color: inherit;
 }
 
-/* List */
 listview {
     lines: 7;
     fixed-height: false;
     dynamic: true;
     cycle: false;
+    scrollbar: false;
     padding: 8px 8px 0;
 }
 
 element {
-    padding: 6px;
+    padding: 7px;
+    border-radius: 9px;
     cursor: pointer;
     text-color: @main-fg;
 }
 
-element selected active,
-element selected normal {
-    border-radius: 9px;
-    background-color: @select-bg;
-    text-color: @select-fg;
+element normal.urgent {
+    text-color: @urgent;
 }
 
+element normal.active {
+    text-color: @accent;
+}
+
+element selected.normal,
+element selected.active,
+element selected.urgent {
+    background-image: @sel-grad;
+    text-color: @on-accent;
+}
 element-text {
     padding: 0 6px;
     cursor: inherit;

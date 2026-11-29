@@ -1,21 +1,20 @@
 /* github.com/pahasara/HyprDots */
 
-@define-color background rgba(0, 4, 7, 0.4);
-@define-color bg-module rgba(12, 12, 12, 0.07);
-@define-color bg-tray rgba(67, 67, 69, 0.05);
+/* theme: fluent — Neutral graphite acrylic, soft Windows-blue accent. */
 
-@define-color active #00bbff;
-
-@define-color foreground rgba(0, 205, 255, 1.0);
-@define-color fg-module rgba(245, 250, 255, 1.0);
-@define-color fg-alt rgba(185, 190, 205, 1.0);
-@define-color fg-blink rgba(230, 245, 255, 1.0);
-@define-color fg-persist rgba(110, 120, 135, 1.0);
-
-@define-color border rgba(0, 170, 221, 0.67);
-@define-color border-module rgba(0, 170, 221, 0.67);
-@define-color border-alt rgba(24, 25, 27, 1.0);
-
-@define-color separator rgba(102, 223, 105, 1.0);
-@define-color warning rgba(230, 150, 50, 1.0);
-@define-color critical rgba(255, 30, 20, 1.0);
+@define-color surface      #1C1C1E;  /* opaque base: tooltips, menus */
+@define-color bar-bg       rgba(28, 28, 30, 0.62);  /* bar fill, keep alpha > 0.1 so the blur applies */
+@define-color pill-bg      rgba(255, 255, 255, 0.07);  /* module / workspace-strip fill */
+@define-color pill-hover   rgba(255, 255, 255, 0.19);  /* hover fill */
+@define-color accent       #4CC2FF;  /* gradient start (active border, active workspace) */
+@define-color accent-2     #0078D4;  /* gradient end */
+@define-color on-accent    #06101C;  /* text on the accent gradient */
+@define-color on-accent-2  #FFFFFF;  /* text on a solid accent-2 block */
+@define-color fg           #FFFFFF;  /* primary text */
+@define-color fg-dim       #C8C8CC;  /* secondary text */
+@define-color fg-mute      #8E8E93;  /* inactive / empty */
+@define-color line         rgba(255, 255, 255, 0.11);  /* bar and window borders (inactive-border tone) */
+@define-color line-soft    rgba(255, 255, 255, 0.066);  /* inner dividers */
+@define-color ok           #6CCB5F;  /* charging, healthy */
+@define-color warn         #FCE100;  /* battery low, disk low, urgent */
+@define-color crit         #FF5A5A;  /* battery / disk critical */

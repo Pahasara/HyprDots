@@ -1,0 +1,20 @@
+/* github.com/pahasara/HyprDots */
+
+/* theme: sakura — Rose to lavender over deep plum. */
+
+@define-color surface      #180A1C;  /* opaque base: tooltips, menus */
+@define-color bar-bg       rgba(24, 10, 28, 0.62);  /* bar fill, keep alpha > 0.1 so the blur applies */
+@define-color pill-bg      rgba(255, 143, 199, 0.1);  /* module / workspace-strip fill */
+@define-color pill-hover   rgba(255, 143, 199, 0.22);  /* hover fill */
+@define-color accent       #FF8FC7;  /* gradient start (active border, active workspace) */
+@define-color accent-2     #B58CFF;  /* gradient end */
+@define-color on-accent    #06101C;  /* text on the accent gradient */
+@define-color on-accent-2  #06101C;  /* text on a solid accent-2 block */
+@define-color fg           #FFEAF4;  /* primary text */
+@define-color fg-dim       #DDB7CC;  /* secondary text */
+@define-color fg-mute      #9A7390;  /* inactive / empty */
+@define-color line         rgba(255, 143, 199, 0.3);  /* bar and window borders (inactive-border tone) */
+@define-color line-soft    rgba(255, 143, 199, 0.18);  /* inner dividers */
+@define-color ok           #8CF0C0;  /* charging, healthy */
+@define-color warn         #FFC98A;  /* battery low, disk low, urgent */
+@define-color crit         #FF4D79;  /* battery / disk critical */

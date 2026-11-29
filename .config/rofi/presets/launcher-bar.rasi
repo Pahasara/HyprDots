@@ -1,0 +1,89 @@
+// github.com/pahasara/HyprDots
+// launcher-bar: a strip along the top edge, entries run left to right.
+
+@theme "theme"
+
+* {
+    font: "Ubuntu Nerd Font 13";
+    background-color: transparent;
+    text-color: @main-fg;
+    margin: 0px;
+    padding: 0px;
+    spacing: 0px;
+}
+
+window {
+    location: north;
+    anchor: north;
+    width: 100%;
+    border: 0 0 2px 0;
+    border-radius: 0 0 16px 16px;
+    border-color: @main-br;
+    background-color: @bg;
+}
+
+mainbox {
+    orientation: horizontal;
+    padding: 10px 16px;
+    spacing: 14px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    expand: false;
+    width: 260px;
+    background-color: @input-bg;
+    border: 2px;
+    border-color: @input-br;
+    border-radius: 11px;
+    padding: 8px 14px;
+    spacing: 8px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "Search";
+    placeholder-color: @mute;
+}
+
+listview {
+    layout: horizontal;
+    lines: 8;
+    fixed-height: true;
+    scrollbar: false;
+    spacing: 6px;
+}
+
+element {
+    padding: 8px 12px;
+    spacing: 8px;
+    border-radius: 10px;
+}
+
+element normal.urgent {
+    text-color: @urgent;
+}
+
+element normal.active {
+    text-color: @accent;
+}
+
+element selected.normal,
+element selected.active,
+element selected.urgent {
+    background-image: @sel-grad;
+    text-color: @on-accent;
+}
+element-icon {
+    size: 1.2em;
+    vertical-align: 0.5;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
+}

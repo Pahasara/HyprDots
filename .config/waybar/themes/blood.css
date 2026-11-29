@@ -1,21 +1,20 @@
 /* github.com/pahasara/HyprDots */
 
-@define-color background rgba(0, 4, 7, 0.4);
-@define-color bg-module rgba(12, 12, 12, 0.07);
-@define-color bg-tray rgba(69, 67, 65, 0.05);
+/* theme: blood — Vermilion to crimson on near-black red. */
 
-@define-color active #ff5544;
-
-@define-color foreground rgba(255, 90, 70, 1.0);
-@define-color fg-module rgba(255, 250, 245, 1.0);
-@define-color fg-alt rgba(205, 190, 185, 1.0);
-@define-color fg-blink rgba(255, 245, 230, 1.0);
-@define-color fg-persist rgba(135, 120, 110, 1.0);
-
-@define-color border rgba(221, 70, 50, 0.67);
-@define-color border-module rgba(221, 90, 70, 0.67);
-@define-color border-alt rgba(27, 25, 24, 1.0);
-
-@define-color separator rgba(102, 223, 105, 1.0);
-@define-color warning rgba(230, 150, 50, 1.0);
-@define-color critical rgba(255, 30, 20, 1.0);
+@define-color surface      #0C0204;  /* opaque base: tooltips, menus */
+@define-color bar-bg       rgba(12, 2, 4, 0.62);  /* bar fill, keep alpha > 0.1 so the blur applies */
+@define-color pill-bg      rgba(255, 90, 71, 0.08);  /* module / workspace-strip fill */
+@define-color pill-hover   rgba(255, 90, 71, 0.2);  /* hover fill */
+@define-color accent       #FF5A47;  /* gradient start (active border, active workspace) */
+@define-color accent-2     #C4122F;  /* gradient end */
+@define-color on-accent    #06101C;  /* text on the accent gradient */
+@define-color on-accent-2  #FFFFFF;  /* text on a solid accent-2 block */
+@define-color fg           #FFE9E6;  /* primary text */
+@define-color fg-dim       #D4A9A5;  /* secondary text */
+@define-color fg-mute      #8F5A58;  /* inactive / empty */
+@define-color line         rgba(255, 90, 71, 0.3);  /* bar and window borders (inactive-border tone) */
+@define-color line-soft    rgba(255, 90, 71, 0.18);  /* inner dividers */
+@define-color ok           #6FE3A0;  /* charging, healthy */
+@define-color warn         #FFB347;  /* battery low, disk low, urgent */
+@define-color crit         #FF1744;  /* battery / disk critical */

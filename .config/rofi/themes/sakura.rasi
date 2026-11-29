@@ -1,0 +1,28 @@
+// github.com/pahasara/HyprDots
+
+/* theme: sakura - Rose to lavender over deep plum. */
+* {
+  bg:         #180A1C9E;  /* window */
+  main-bg:    #180A1CBD;  /* header, message */
+  main-br:    #FF8FC7D9;  /* window border (same tone as an active window) */
+  main-fg:    #FFEAF4;  /* text */
+  input-bg:   #0000004D;  /* input field */
+  input-fg:   #FFEAF4ED;  /* input text */
+  input-br:   #FF8FC74C;  /* input border, dividers */
+  select-fg:  #FF8FC7;  /* legacy: plain selected text */
+  select-bg:  #FF8FC72E;  /* legacy: plain selected fill */
+  mute:       #9A7390;  /* placeholders, hints */
+  accent:     #FF8FC7;  /* gradient start */
+  accent-2:   #B58CFF;  /* gradient end */
+  sel-grad:   linear-gradient(to right, #FF8FC7, #B58CFF);  /* selected row, same gradient as the active border */
+  on-accent:  #06101C;  /* text on the gradient (selected row) */
+  urgent:     #FFC98A;
+  black:      #000000;
+  red:        #FF4D79;
+  green:      #8CF0C0;
+  yellow:     #FFC98A;
+  blue:       #B58CFF;
+  magenta:    #B58CFF;
+  grey:       #DDB7CC;
+  cyan:       #FF8FC7;  /* calculator result */
+}

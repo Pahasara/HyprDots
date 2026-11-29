@@ -1,288 +1,39 @@
 // github.com/pahasara/HyprDots
 {
-    //#####################
-    //### CONFIGURATION ###
-    //#####################
+    "include": [
+        "~/.config/waybar/modules.jsonc"
+    ],
     "reload_style_on_change": true,
+    "layer": "top",
+    "position": "bottom",
+    "height": 46,
+    "width": 700,
+    "spacing": 10,
+    "margin-bottom": 12,
     "margin-top": 0,
     "margin-left": 0,
     "margin-right": 0,
-    "margin-bottom": 0,
-    "layer": "bottom",
-    "position": "top",
-    "spacing": 10,
-    //##################
-    //### BAR ORDER  ###
-    //##################
     "modules-left": [
-        "group/left",
+        "custom/launcher",
+        "hyprland/workspaces"
     ],
-    "modules-center": [
-        "group/center",
-    ],
+    "modules-center": [],
     "modules-right": [
-        "group/right",
+        "pulseaudio",
+        "network",
+        "battery",
+        "clock#time",
+        "custom/power"
     ],
-    //################
-    //### MODULES  ###
-    //################
     "hyprland/workspaces": {
-        "active-only": false,
-        "all-outputs": false,
-        "format": "{icon}",
-        "on-click": "activate",
-        "persistent-workspaces": {
-            "1": [],
-            "2": [],
-            "3": [],
-            "4": [],
-            // "5": [],
-            // "6": [],
-            // "7": [],
-            // "8": [],
-            "9": [],
-            "10": []
-        },
         "format-icons": {
-            "active": "◉",
-            "default": "",
-            "empty": ""
+            "1": " ",
+            "2": " ",
+            "3": " ",
+            "4": " ",
+            "9": " ",
+            "10": " ",
+            "default": " "
         }
-    },
-    "hyprland/window": {
-        "max-length": 40,
-        "tooltip": false
-    },
-    "group/left": {
-        "orientation": "inherit",
-        "modules": [
-            "idle_inhibitor",
-            "hyprland/workspaces"
-        ]
-    },
-    "group/right": {
-        "orientation": "inherit",
-        "modules": [
-            "custom/song",
-            "tray",
-            "network",
-            "pulseaudio",
-            "battery"
-        ]
-    },
-    "group/center": {
-        "orientation": "inherit",
-        "modules": [
-            "custom/date-jp",
-            "custom/time-jp"
-        ]
-    },
-    "custom/date-jp": {
-        "exec": "LANG=ja_JP.UTF-8 date '+%a %m月%d日'",
-        "interval": 3600,
-        "format": "{}",
-        "tooltip": false
-    },
-    "custom/time-jp": {
-        "exec": "LANG=ja_JP.UTF-8 date '+%I:%M %p'",
-        "interval": 1,
-        "format": "{}",
-        "tooltip": false
-    },
-    "clock#time": {
-        "format": "{:%I:%M <small>%p</small>}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
-    },
-    "clock#date": {
-        "format": "{:%a %d %b}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
-    },
-    "battery": {
-        "interval": 5,
-        "states": {
-            // "good": 95,
-            "warning": 25,
-            "critical": 15
-        },
-        "format": "<big>{icon}</big>",
-        "format-charging": "<big>󰂄</big>",
-        "format-not-charging": "<big>󱟢</big>",
-        "format-icons": [
-            " ",
-            " ",
-            " ",
-            " ",
-            " "
-        ],
-        "tooltip-format": "Battery level: {capacity}%\nRemaining time: {time}"
-    },
-    "network": {
-        // "interface": "*",
-        "format": " ",
-        "format-wifi": "{icon}",
-        "format-ethernet": " {ifname}",
-        "format-linked": "󰕥 {ifname}",
-        "format-disconnected": " ",
-        "format-icons": [
-            "󰤯",
-            "󰤟",
-            "󰤢",
-            "󰤥",
-            "󰤨"
-        ],
-        "tooltip-format": "Interface: {ifname}\nIP: {ipaddr}/{cidr}\nGateway: {gwaddr}",
-        "tooltip-format-wifi": "{essid} ({signalStrength}%)\nIP: {ipaddr}/{cidr}\nInterface: {ifname}",
-        "tooltip-format-ethernet": "Ethernet Connected\nIP: {ipaddr}/{cidr}\nInterface: {ifname}",
-        "tooltip-format-disconnected": "Network Disconnected",
-        "on-click": "~/.local/bin/rofi-wifi",
-        "interval": 1
-    },
-    "network#speed": {
-        "interval": 2,
-        "format": "{ifname}",
-        "format-wifi": " {bandwidthUpBits}  {bandwidthDownBits}",
-        "format-ethernet": "󰌘  {bandwidthUpBits}  {bandwidthDownBits}",
-        "format-disconnected": "󰌙",
-        "tooltip-format": "{ipaddr}",
-        "format-linked": "󰈁 {ifname} (No IP)",
-        "tooltip-format-wifi": "{essid} {icon} {signalStrength}%",
-        "tooltip-format-ethernet": "{ifname} 󰌘",
-        "tooltip-format-disconnected": "󰌙 Disconnected",
-        "min-length": 20,
-        "max-length": 24,
-        "format-icons": [
-            "󰤯",
-            "󰤟",
-            "󰤢",
-            "󰤥",
-            "󰤨"
-        ]
-    },
-    "bluetooth": {
-        "format": " ",
-        "format-disabled": "󰂳",
-        "format-connected": "󰂱 {num_connections}",
-        "tooltip-format": " {device_alias}",
-        "tooltip-format-connected": "{device_enumerate}",
-        "tooltip-format-enumerate-connected": " {device_alias} 󰂄{device_battery_percentage}%",
-        "tooltip": true,
-        "on-click": "blueman-manager",
-    },
-    "pulseaudio": {
-        "format": "{format_source}{icon}",
-        "format-bluetooth": "{icon} 󰂰 {volume}%",
-        "format-muted": " ",
-        "format-source": "<big></big>  ",
-        "format-source-muted": "",
-        "format-icons": {
-            "headphone": "<big></big>",
-            "hands-free": "<big></big>",
-            "headset": "<big></big>",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": [
-                "",
-                "",
-                ""
-            ],
-        },
-        "ignored-sinks": [
-            "Easy Effects Sink"
-        ],
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "scroll-step": 2.0,
-        "smooth-scrolling-threshold": 1,
-        "tooltip-format": "{desc} | {volume}%",
-    },
-    "pulseaudio#microphone": {
-        "format": "{format_source} ",
-        "format-source": "",
-        "format-source-muted": "",
-        "on-scroll-up": "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SOURCE@ 2%+",
-        "on-scroll-down": "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SOURCE@ 2%-",
-        "tooltip-format": "{source_desc} | {source_volume}%",
-    },
-    "cpu": {
-        "interval": 2,
-        "format": " {usage}%",
-        "tooltip": true,
-    },
-    "memory": {
-        "interval": 5,
-        "format": " {used:0.1f}G",
-        "format-alt": "{percentage}% 󰾆",
-        "tooltip": true,
-        "tooltip-format": "{used:0.1f}GB/{total:0.1f}G",
-        "on-click-right": "kitty --title btop sh -c 'btop'"
-    },
-    "custom/storage": {
-        "interval": 300,
-        "format": " {}",
-        "format-alt": "{percentage}%  ",
-        "return-type": "json",
-        "exec": "~/.config/waybar/modules/storage.sh"
-    },
-    "custom/song": {
-        "interval": 2,
-        "exec": "~/.local/bin/media-info max_length=24",
-        "on-click": "~/.local/bin/player next_track",
-        "on-click-right": "~/.local/bin/player previous_track",
-        "on-click-middle": "~/.local/bin/player toggle_play",
-        "escape": true
-    },
-    "backlight": {
-        "format": "󰃟 ",
-        // "format": "<big>{icon}</big> {percent}%",
-        "format-icons": [
-            " ",
-            " ",
-            " ",
-            "󰃞",
-            "󰃟",
-            "󰃝",
-            "󰃠"
-        ],
-        "on-scroll-down": "brightnessctl set 1%-",
-        "on-scroll-up": "brightnessctl set +1%",
-        "tooltip-format": "Backlight: {percent}%"
-    },
-    "custom/weather": {
-        "format": "{}",
-        "format-alt": "{alt}: {}",
-        "format-alt-click": "click-right",
-        "interval": 1800,
-        "return-type": "json",
-        "exec": "~/.config/waybar/modules/weather.sh",
-        "exec-if": "ping wttr.in -c1"
-    },
-    "idle_inhibitor": {
-        "format": "<big> </big>", //{icon}
-        "format-icons": {
-            "activated": "",
-            "deactivated": ""
-        },
-        "timeout": 60.0,
-        "tooltip": false
-    },
-    "custom/notification": {
-        "format": "",
-        "on-click": "~/.local/bin/notify-history",
-        "on-click-right": "dunstctl close-all",
-        "tooltip-format": "Notifications"
-    },
-    "custom/update": {
-        "exec": "~/.local/bin/arch-update-status",
-        "interval": 21600,
-        "on-click": "~/.local/bin/update-status",
-        "tooltip-format": "Check Updates"
-    },
-    "tray": {
-        "icon-size": 19,
-        "spacing": 12
-    },
-    "custom/seperator": {
-        "format": "|",
-        "tooltip": false
     }
 }

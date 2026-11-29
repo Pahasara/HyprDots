@@ -1,0 +1,28 @@
+// github.com/pahasara/HyprDots
+
+/* theme: aurora - Mint to violet over deep teal. */
+* {
+  bg:         #0412169E;  /* window */
+  main-bg:    #041216BD;  /* header, message */
+  main-br:    #3DF2C0D9;  /* window border (same tone as an active window) */
+  main-fg:    #E6FFF8;  /* text */
+  input-bg:   #0000004D;  /* input field */
+  input-fg:   #E6FFF8ED;  /* input text */
+  input-br:   #3DF2C047;  /* input border, dividers */
+  select-fg:  #3DF2C0;  /* legacy: plain selected text */
+  select-bg:  #3DF2C02E;  /* legacy: plain selected fill */
+  mute:       #5F8E86;  /* placeholders, hints */
+  accent:     #3DF2C0;  /* gradient start */
+  accent-2:   #8B7BFF;  /* gradient end */
+  sel-grad:   linear-gradient(to right, #3DF2C0, #8B7BFF);  /* selected row, same gradient as the active border */
+  on-accent:  #06101C;  /* text on the gradient (selected row) */
+  urgent:     #FFD479;
+  black:      #000000;
+  red:        #FF5C7A;
+  green:      #6EF2A0;
+  yellow:     #FFD479;
+  blue:       #8B7BFF;
+  magenta:    #8B7BFF;
+  grey:       #A7D3C9;
+  cyan:       #3DF2C0;  /* calculator result */
+}

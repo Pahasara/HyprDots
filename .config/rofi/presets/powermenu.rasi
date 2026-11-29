@@ -1,5 +1,6 @@
-//  Source: https://github.com/sejjy/hyprrice
-//  Modified: https://github.com/pahasara/hyprdots
+// github.com/pahasara/HyprDots
+// Source: https://github.com/sejjy/hyprrice
+// powermenu: narrow icon column on the east edge.
 
 configuration {
     matching: "regex";
@@ -11,30 +12,27 @@ configuration {
 
 * {
     font: "Ubuntu Nerd Font 24";
-
-    background-color: @bg;
+    background-color: transparent;
     text-color: @main-fg;
-
     margin: 0px;
     padding: 0px;
     spacing: 2px;
 }
 
-/* Window */
 window {
     location: east;
     y-offset: 0;
     x-offset: 2;
-    width: 56;
-    border-radius: 20px;
-
+    width: 60;
     border: 2px;
+    border-radius: 16px;
     border-color: @main-br;
-    background-color: @main-bg;
+    background-color: @bg;
 }
 
 mainbox {
     padding: 8px;
+    background-color: transparent;
 }
 
 inputbar {
@@ -46,36 +44,36 @@ prompt {
 }
 
 listview {
-    background-color: transparent;
     margin: 1px 0 0;
     columns: 1;
     lines: 6;
     fixed-height: false;
+    scrollbar: false;
 }
 
-/* Elements */
 element {
     orientation: horizontal;
-    padding: 6px 0px;
+    padding: 7px 0px;
     spacing: 8px;
-    border-radius: 14px;
+    border-radius: 11px;
 }
 
-element normal urgent {
+element normal.urgent {
     text-color: @urgent;
 }
 
-element normal active {
+element normal.active {
     text-color: @accent;
 }
 
-element selected normal, element selected active {
-    background-color: @select-bg;
-    text-color: @select-fg;
+element selected.normal,
+element selected.active,
+element selected.urgent {
+    background-image: @sel-grad;
+    text-color: @on-accent;
 }
-
 element-text {
     text-color: inherit;
     horizontal-align: 0.5;
-    background-color:         transparent;
+    background-color: transparent;
 }

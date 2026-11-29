@@ -1,0 +1,20 @@
+/* github.com/pahasara/HyprDots */
+
+/* theme: aurora — Mint to violet over deep teal. */
+
+@define-color surface      #041216;  /* opaque base: tooltips, menus */
+@define-color bar-bg       rgba(4, 18, 22, 0.62);  /* bar fill, keep alpha > 0.1 so the blur applies */
+@define-color pill-bg      rgba(61, 242, 192, 0.08);  /* module / workspace-strip fill */
+@define-color pill-hover   rgba(61, 242, 192, 0.2);  /* hover fill */
+@define-color accent       #3DF2C0;  /* gradient start (active border, active workspace) */
+@define-color accent-2     #8B7BFF;  /* gradient end */
+@define-color on-accent    #06101C;  /* text on the accent gradient */
+@define-color on-accent-2  #06101C;  /* text on a solid accent-2 block */
+@define-color fg           #E6FFF8;  /* primary text */
+@define-color fg-dim       #A7D3C9;  /* secondary text */
+@define-color fg-mute      #5F8E86;  /* inactive / empty */
+@define-color line         rgba(61, 242, 192, 0.28);  /* bar and window borders (inactive-border tone) */
+@define-color line-soft    rgba(61, 242, 192, 0.168);  /* inner dividers */
+@define-color ok           #6EF2A0;  /* charging, healthy */
+@define-color warn         #FFD479;  /* battery low, disk low, urgent */
+@define-color crit         #FF5C7A;  /* battery / disk critical */

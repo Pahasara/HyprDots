@@ -29,7 +29,7 @@ rule("float-by-title", { title = ".*(DvNET|float|About|Picture-in-Picture|Open (
 
 -- stylua: ignore start
 rule("float-by-class", { class = any({
-  "DvNET", "zen", "firefox", "mpv", "vlc", "imv", "java", "discord", "Lollypop",
+  "DvNET", "zen", "firefox", "mpv", "vlc", "imv", "java", "discord", "Amberol", "Lollypop",
   "Proton", "nwg-look", "qt[56]ct", "zathura", "qbittorrent", "easyeffects",
   "MissionCenter", "Zoom Workplace", "xdg-desktop-portal-gtk", "waypaper",
 }) }, { float = true })
@@ -60,7 +60,7 @@ rule("stay-focused-about", { title = "About.*" }, { stay_focused = true })
 rule("kde-polkit", { class = "org.kde.polkit-kde-authentication-agent-1" }, { stay_focused = true })
 
 rule("idle-inhibit-fullscreen", { class = ".*" }, { idle_inhibit = "fullscreen" })
-rule("idle-inhibit-music", { class = ".*Lollypop" }, { idle_inhibit = "focus" })
+rule("idle-inhibit-music", { class = ".*Lollypop", ".Amberol" }, { idle_inhibit = "focus" })
 rule("suppress-maximize", { class = ".*" }, { suppress_event = "maximize" })
 rule("browser-focus-on-activate", { class = any({ "zen", "firefox" }) }, { focus_on_activate = true })
 

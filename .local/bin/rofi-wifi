@@ -24,6 +24,7 @@ EMOJI_LOCK=" "
 EMOJI_POWER=" "
 
 ROFI_CONFIG="$HOME/.config/rofi/presets/wifi.rasi"
+ROFI_PASS_CONFIG="$HOME/.config/rofi/presets/wifi-password.rasi"
 
 # --- DEPENDENCY CHECK ------------------------------------------
 for cmd in nmcli rofi dunstify; do
@@ -105,7 +106,7 @@ if nmcli -g NAME connection | grep -Fxq "$chosen_id"; then
     fi
 else
     # Prompt password for new connection
-    wifi_password=$(rofi -dmenu -p "Password:" -password)
+    wifi_password=$(rofi -dmenu -p "Password:" -password -config "$ROFI_PASS_CONFIG")
 
     [ -z "$wifi_password" ] && exit 0
 

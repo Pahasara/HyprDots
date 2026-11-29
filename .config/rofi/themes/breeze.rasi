@@ -1,26 +1,28 @@
 // github.com/pahasara/HyprDots
 
-/* Breeze Theme */
+/* theme: breeze - KDE Breeze Dark: near-solid slate, flat blue. */
 * {
-  bg:         #000000DF; // window
-  main-bg:    #0000008F; // main
-  main-br:    #2B4C5DFF; // windowBorder
-  main-fg:    #DEDEDE;   // main
-  input-bg:   #2A2C2F99; // input
-  input-fg:   #ffffffee; //input
-  input-br:   #282830;   // inputBorder
-  select-fg:  #33BBFF;   // selected
-  select-bg:  #0000001F; // selected
-
-  black   : #000000;
-  red     : #F7768E;
-  green   : #9ECE6A;
-  yellow  : #E0AF68;
-  blue    : #7AA2F7;
-  magenta : #9AAECC;
-  grey    : #ABABAC;
-  cyan    : #4ABAEF;
-
-  accent: @cyan;
-  urgent: @yellow;
+  bg:         #232629F0;  /* window */
+  main-bg:    #232629FF;  /* header, message */
+  main-br:    #3DAEE9D9;  /* window border (same tone as an active window) */
+  main-fg:    #EFF0F1;  /* text */
+  input-bg:   #0000004D;  /* input field */
+  input-fg:   #EFF0F1ED;  /* input text */
+  input-br:   #4D4D4DCC;  /* input border, dividers */
+  select-fg:  #3DAEE9;  /* legacy: plain selected text */
+  select-bg:  #3DAEE92E;  /* legacy: plain selected fill */
+  mute:       #7F8C8D;  /* placeholders, hints */
+  accent:     #3DAEE9;  /* gradient start */
+  accent-2:   #1D99F3;  /* gradient end */
+  sel-grad:   linear-gradient(to right, #3DAEE9, #1D99F3);  /* selected row, same gradient as the active border */
+  on-accent:  #06101C;  /* text on the gradient (selected row) */
+  urgent:     #F67400;
+  black:      #000000;
+  red:        #DA4453;
+  green:      #27AE60;
+  yellow:     #F67400;
+  blue:       #1D99F3;
+  magenta:    #1D99F3;
+  grey:       #BDC3C7;
+  cyan:       #3DAEE9;  /* calculator result */
 }

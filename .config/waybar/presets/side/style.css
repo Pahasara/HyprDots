@@ -1,147 +1,71 @@
 /* github.com/pahasara/HyprDots */
 
-@import url("themes/fluent.css");
+@import url("themes/azure.css");
+@import url("common.css");
 
+/* side: left rail, inset by the Hyprland gap on three sides. Active workspace is a tall pill. */
 * {
-  font-family: "JetBrainsMono Nerd Font";
-  font-size: 16px;
+  font-family: "JetBrainsMono Nerd Font", "CaskaydiaMono Nerd Font", monospace;
+  font-size: 14px;
   font-weight: bold;
 }
 
 window#waybar {
-  color: @fg-module;
-  background: @background;
-  border: 1px solid @border;
-  border-radius: 20px;
-}
-
-#workspaces button {
-  padding: 0px;
-  margin: 7px 12 0 12px;
-  border-radius: 15px;
-  transition: all 0.3s ease-in-out;
-  opacity: 0.3;
-  color: @fg-persist;
-  background-color: @fg-persist;
-}
-
-#workspaces button:hover {
-  color: @foreground;
-  background: @foreground;
-  border-radius: 15px;
-  opacity: 0.5;
-}
-
-#workspaces button.active {
-  color: @foreground;
-  background: @foreground;
-  border-radius: 15px;
-  min-height: 40px;
-  transition: all 0.3s ease-in-out;
-  opacity: 1;
-}
-
-#tray {
-  background-color: @bg-tray;
-}
-
-#cpu,
-#custom-storage,
-#memory,
-#clock {
-  background: @background;
-  padding: 9px;
-  margin: 5px;
-  font-size: 16px;
-  font-weight: 900;
-  font-family: "CaskaydiaMono Nerd Font";
-  border-radius: 13px;
-}
-
-#clock.date {
-  font-size: 13px;
-}
-
-#battery icon {
-  color: red;
-}
-
-#battery.not-charging {
-  color: @foreground;
-}
-
-#battery.charging {
-  color: @foreground;
-  animation-name: blink;
-  animation-duration: 1.2s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
-@keyframes blink {
-  to {
-    color: @fg-blink;
-  }
-}
-
-#battery.warning:not(.charging) {
-  color: @warning;
-  animation-name: blink;
-  animation-duration: 0.9s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
-#battery.critical:not(.charging) {
-  color: @critical;
-  animation-name: blink;
-  animation-duration: 0.7s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
-#idle_inhibitor {
-  margin: 5px;
+  background: @bar-bg;
+  border: 2px solid @line;
   border-radius: 16px;
-  background: @foreground;
-  padding: 5px;
-  padding-right: 12px;
-}
-
-#idle_inhibitor.activated {
-  color: @fg-blink;
-}
-
-#idle_inhibitor.deactivated {
-  color: #000;
-}
-
-#network {
-  font-size: 16px;
-}
-#pulseaudio {
-  font-size: 13px;
-}
-
-.modules-right {
-  background: @bg-module;
-  border-radius: 15px;
-  padding-top: 7px;
-  padding-bottom: 10px;
-}
-
-.modules-center {
-  margin: 2px;
 }
 
 .modules-left {
-  margin-top: 2px;
+  padding-top: 10px;
 }
-.modules-right,
-#idle_inhibitor,
-#clock {
-  margin: 5px;
+
+.modules-right {
+  padding-bottom: 10px;
+}
+
+#custom-launcher {
+  font-size: 20px;
+  padding: 8px 6px 8px 16px;
+}
+
+#clock.time {
+  font-size: 14px;
+  padding: 6px 0;
+  border-top: 1px solid @line-soft;
+  border-bottom: 1px solid @line-soft;
+  margin: 0 10px;
+}
+
+#workspaces button {
+  padding: 5px 0;
+  margin: 3px 16px;
+  font-size: 8px;
+  border-radius: 99px;
+}
+
+#workspaces button.occupied {
+  color: @fg-dim;
+}
+
+#workspaces button.active {
+  color: transparent;
+  padding: 14px 0;
+  background-image: linear-gradient(to bottom, @accent, @accent-2);
+}
+
+#tray {
+  padding: 4px 0;
+}
+
+#pulseaudio,
+#network,
+#battery {
+  font-size: 15px;
+  padding: 4px 0px;
+}
+
+#custom-power {
+  font-size: 16px;
+  padding: 6px 0 2px 20px;
 }

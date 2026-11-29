@@ -1,0 +1,146 @@
+/* github.com/pahasara/HyprDots */
+
+/* Shared by every preset. Layout lives in presets/<name>/style.css,
+   colours in themes/<theme>.css. Nothing here positions anything. */
+
+* {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+window#waybar {
+  color: @fg;
+}
+
+tooltip {
+  background: alpha(@surface, 0.96);
+  border: 1px solid @line;
+  border-radius: 12px;
+}
+
+tooltip label {
+  color: @fg;
+  padding: 4px 6px;
+}
+
+/* ── workspaces: same easing as the Hyprland "decel" curve ── */
+#workspaces button {
+  background: transparent;
+  color: @fg-mute;
+  transition: all 300ms cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+#workspaces button:hover {
+  background: @pill-hover;
+  color: @fg;
+}
+
+#workspaces button.urgent {
+  color: @warn;
+  animation: urgent 1.1s ease-in-out infinite alternate;
+}
+
+/* ── state colours ── */
+#battery.charging {
+  color: @ok;
+}
+
+#battery.not-charging {
+  color: @accent;
+}
+
+#battery.warning:not(.charging) {
+  color: @warn;
+  animation: blink 0.9s linear infinite alternate;
+}
+
+#battery.critical:not(.charging) {
+  color: @crit;
+  animation: blink-crit 0.6s linear infinite alternate;
+}
+
+#custom-storage.warning {
+  color: @warn;
+}
+
+#custom-storage.critical {
+  color: @crit;
+}
+
+#network.disconnected,
+#network.disabled {
+  color: @warn;
+}
+
+#pulseaudio.muted {
+  color: @fg-mute;
+}
+
+#idle_inhibitor.activated {
+  color: @accent;
+}
+
+#idle_inhibitor.deactivated {
+  color: @fg-dim;
+}
+
+#gamemode {
+  color: @accent;
+}
+
+#custom-song {
+  color: @accent;
+  font-style: italic;
+}
+
+#custom-active_window {
+  color: @fg;
+  font-style: italic;
+}
+
+#custom-update {
+  color: @fg-dim;
+}
+
+#custom-launcher {
+  color: @accent;
+}
+
+#custom-power {
+  color: @fg-dim;
+}
+
+#custom-power:hover {
+  color: @crit;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+}
+
+@keyframes blink {
+  to {
+    color: @fg;
+  }
+}
+
+@keyframes blink-crit {
+  to {
+    color: alpha(@crit, 0.3);
+  }
+}
+
+@keyframes urgent {
+  to {
+    color: @fg;
+  }
+}

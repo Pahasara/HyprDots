@@ -1,26 +1,28 @@
 // github.com/pahasara/HyprDots
 
-/* Fluent Theme */
+/* theme: fluent - Neutral graphite acrylic, soft Windows-blue accent. */
 * {
-  bg:         #0104084A; //window
-  main-bg:    #02080F4A; //main
-  main-br:    #34B7F0CC; //windowBorder
-  main-fg:    #DEDEDE;   //main
-  input-bg:   #0000000F; //input
-  input-fg:   #ffffffaa; //input
-  input-br:   #242424;   //inputBorder
-  select-fg:  #33BBFF;   //selected
-  select-bg:  #00000048; //selected
-
-  black   : #000000;
-  red     : #F7768E;
-  green   : #9ECE6A;
-  yellow  : #E0AF68;
-  blue    : #7AA2F7;
-  magenta : #9AAECC;
-  grey    : #BCBDBF;
-  cyan    : #4ABAEF;
-
-  accent: @cyan;
-  urgent: @yellow;
+  bg:         #1C1C1E9E;  /* window */
+  main-bg:    #1C1C1EBD;  /* header, message */
+  main-br:    #4CC2FFD9;  /* window border (same tone as an active window) */
+  main-fg:    #FFFFFF;  /* text */
+  input-bg:   #0000004D;  /* input field */
+  input-fg:   #FFFFFFED;  /* input text */
+  input-br:   #FFFFFF1C;  /* input border, dividers */
+  select-fg:  #4CC2FF;  /* legacy: plain selected text */
+  select-bg:  #4CC2FF2E;  /* legacy: plain selected fill */
+  mute:       #8E8E93;  /* placeholders, hints */
+  accent:     #4CC2FF;  /* gradient start */
+  accent-2:   #0078D4;  /* gradient end */
+  sel-grad:   linear-gradient(to right, #4CC2FF, #0078D4);  /* selected row, same gradient as the active border */
+  on-accent:  #06101C;  /* text on the gradient (selected row) */
+  urgent:     #FCE100;
+  black:      #000000;
+  red:        #FF5A5A;
+  green:      #6CCB5F;
+  yellow:     #FCE100;
+  blue:       #0078D4;
+  magenta:    #0078D4;
+  grey:       #C8C8CC;
+  cyan:       #4CC2FF;  /* calculator result */
 }

@@ -1,169 +1,70 @@
 /* github.com/pahasara/HyprDots */
 
-@import url("themes/fluent.css");
+@import url("themes/azure.css");
+@import url("common.css");
 
+/* top-modern: no boxes at all. A soft scrim, dots for workspaces, text floating on the wallpaper. */
 * {
-  font-family: "Neuropolitical";
-  font-size: 13px;
+  font-family: "JetBrainsMono Nerd Font", "CaskaydiaMono Nerd Font", monospace;
+  font-size: 13.5px;
   font-weight: bold;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
 }
 
 window#waybar {
-  color: @fg-module;
-  background: @background;
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    alpha(@surface, 0.78),
+    alpha(@surface, 0)
+  );
 }
 
-#workspaces {
-  min-width: 150px;
-  background: @bg-module;
-  border-radius: 15px;
+.modules-left {
+  padding-left: 22px;
+}
+
+.modules-right {
+  padding-right: 12px;
 }
 
 #workspaces button {
-  color: @fg-blink;
-  border-radius: 15px;
-  box-shadow: none;
-  margin: 2px 0;
-  padding: 0 8px;
-  transition: ease-in-out;
-  text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+  padding: 0 4px;
+  margin: 16px 3px;
+  font-size: 7px;
+  border-radius: 99px;
 }
-#workspaces button:hover {
-  color: @hover-fg;
-  background: @hover-bg;
+
+#workspaces button label {
   text-shadow: none;
 }
+
+#workspaces button.occupied {
+  color: @fg-dim;
+}
+
 #workspaces button.active {
-  color: #000;
-  background: @active;
-  text-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
-  box-shadow: 0 0 2px 1px rgba(0, 0, 0, 0.4);
-  margin: 2px;
-  padding: 0 8px;
-  opacity: 0.9;
-}
-
-#workspaces button.empty {
-  opacity: 0.5;
-}
-
-#workspaces button.urgent {
-  color: #000;
-  background-color: @warning;
-  text-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
-  box-shadow: 0 0 2px 1px rgba(0, 0, 0, 0.4);
-  animation: workspace_urgent 1s ease-in-out infinite;
-  margin: 2px;
-  padding: 0 6px;
-}
-
-#tray {
-  background-color: @bg-tray;
-}
-
-#battery icon {
-  color: red;
-}
-
-#battery.not-charging {
-  color: @foreground;
-}
-
-#battery.charging {
-  color: @foreground;
-  animation-name: blink;
-  animation-duration: 1.2s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
-@keyframes blink {
-  to {
-    color: @fg-blink;
-  }
-}
-
-#battery.warning:not(.charging) {
-  color: @warning;
-  animation-name: blink;
-  animation-duration: 0.9s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
-#battery.critical:not(.charging) {
-  color: @critical;
-  animation-name: blink;
-  animation-duration: 0.7s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
-#custom-storage,
-#window,
-#clock.date,
-#memory,
-#cpu {
-  color: @fg-alt;
+  color: transparent;
+  padding: 0 11px;
+  background-image: linear-gradient(to right, @accent, @accent-2);
 }
 
 #clock.date {
-  font-size: 14px;
+  color: @fg-dim;
 }
 
 #clock.time {
   font-size: 16px;
-  font-weight: 900;
 }
 
-#wireplumber,
-#idle_inhibitor,
-#battery,
-#clock,
-#tray,
+#custom-song,
+#network,
 #pulseaudio,
-#network {
-  font-size: 15px;
-  font-family: "JetBrainsMono Nerd Font";
-  text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
-}
-
-#gamemode.running {
-  color: @foreground;
-}
-
-#custom-song {
-  font-family: "Neuropolitical";
-  font-size: 14px;
-  font-style: italic;
-  font-weight: 700;
-  text-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
-  padding-right: 10px;
-  color: @foreground;
+#battery,
+#idle_inhibitor {
+  font-size: 14.5px;
 }
 
 #idle_inhibitor {
-  font-size: 21px;
-  font-weight: 100;
-  border-radius: 25px;
-  padding-left: 9px;
-  padding-right: 10px;
-}
-
-#idle_inhibitor.activated {
-  color: @fg-module;
-}
-
-#idle_inhibitor.deactivated {
-  color: @active;
-}
-
-.modules-right {
-  border-radius: 13px;
-  padding-left: 10px;
-  padding-right: 3px;
-  margin: 5px;
+  font-size: 17px;
 }

@@ -1,26 +1,28 @@
 // github.com/pahasara/HyprDots
 
-/* Fluent Theme */
+/* theme: azure - Hyprland's own palette: cyan to azure on blue-black glass. */
 * {
-  bg:         #0104088A; //window
-  main-bg:    #02080FAA; //main
-  main-br:    #34B7F0CC; //windowBorder
-  main-fg:    #DEDEDE;   //main
-  input-bg:   #0000004F; //input
-  input-fg:   #ffffffbb; //input
-  input-br:   #00CCFF33; //inputBorder
-  select-fg:  #33BBFF;   //selected
-  select-bg:  #00000044; //selected
-
-  black   : #000000;
-  red     : #F7768E;
-  green   : #9ECE6A;
-  yellow  : #E0AF68;
-  blue    : #7AA2F7;
-  magenta : #9AAECC;
-  grey    : #BCBDBF;
-  cyan    : #4ABAEF;
-
-  accent: @cyan;
-  urgent: @yellow;
+  bg:         #030A1894;  /* window */
+  main-bg:    #030A18B2;  /* header, message */
+  main-br:    #33C7FFD9;  /* window border (same tone as an active window) */
+  main-fg:    #EAF3FF;  /* text */
+  input-bg:   #0000004D;  /* input field */
+  input-fg:   #EAF3FFED;  /* input text */
+  input-br:   #6E8CB854;  /* input border, dividers */
+  select-fg:  #33C7FF;  /* legacy: plain selected text */
+  select-bg:  #33C7FF2E;  /* legacy: plain selected fill */
+  mute:       #6E8CB8;  /* placeholders, hints */
+  accent:     #33C7FF;  /* gradient start */
+  accent-2:   #3D7BFF;  /* gradient end */
+  sel-grad:   linear-gradient(to right, #33C7FF, #3D7BFF);  /* selected row, same gradient as the active border */
+  on-accent:  #06101C;  /* text on the gradient (selected row) */
+  urgent:     #FFB454;
+  black:      #000000;
+  red:        #FF4D5E;
+  green:      #4ADE9A;
+  yellow:     #FFB454;
+  blue:       #3D7BFF;
+  magenta:    #3D7BFF;
+  grey:       #A9BCD9;
+  cyan:       #33C7FF;  /* calculator result */
 }

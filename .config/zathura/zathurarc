@@ -21,7 +21,7 @@ set zoom-min 10
 set guioptions "none"
 
 # Zathurarc-dark
-set default-bg "#323232" #00
+set default-bg "#02030FAA" #00
 set default-fg "#FFFFFF" #01
 
 set statusbar-fg "#CDCECF" #04

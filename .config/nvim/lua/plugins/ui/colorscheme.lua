@@ -39,7 +39,7 @@ return {
     'folke/tokyonight.nvim',
     priority = 1000,
     config = function()
-      local bg = '#020202' -- #080808
+      local bg = '#02030f' -- #080808
       local bg_dark = '#121212' -- #121212
       local bg_highlight = '#292E44'
       local bg_search = '#3DDBD9'

@@ -1,26 +1,28 @@
 // github.com/pahasara/HyprDots
 
-/* Fluent Theme */
+/* theme: blood - Vermilion to crimson on near-black red. */
 * {
-  bg:         #0104084A; //window
-  main-bg:    #02080F4A; //main
-  main-br:    #FF443389; //windowBorder
-  main-fg:    #DEDEDE;   //main
-  input-bg:   #0000000F; //input
-  input-fg:   #ffffffaa; //input
-  input-br:   #242424;   //inputBorder
-  select-fg:  #FF6655;   //selected
-  select-bg:  #00000048; //selected
-
-  black   : #000000;
-  red     : #FF6655;
-  green   : #9ECE6A;
-  yellow  : #E0AF68;
-  blue    : #7AA2F7;
-  magenta : #9AAECC;
-  grey    : #BCBDBF;
-  cyan    : #4ABAEF;
-
-  accent: @red;
-  urgent: @yellow;
+  bg:         #0C02049E;  /* window */
+  main-bg:    #0C0204BD;  /* header, message */
+  main-br:    #FF5A47D9;  /* window border (same tone as an active window) */
+  main-fg:    #FFE9E6;  /* text */
+  input-bg:   #0000004D;  /* input field */
+  input-fg:   #FFE9E6ED;  /* input text */
+  input-br:   #FF5A474C;  /* input border, dividers */
+  select-fg:  #FF5A47;  /* legacy: plain selected text */
+  select-bg:  #FF5A472E;  /* legacy: plain selected fill */
+  mute:       #8F5A58;  /* placeholders, hints */
+  accent:     #FF5A47;  /* gradient start */
+  accent-2:   #C4122F;  /* gradient end */
+  sel-grad:   linear-gradient(to right, #FF5A47, #C4122F);  /* selected row, same gradient as the active border */
+  on-accent:  #06101C;  /* text on the gradient (selected row) */
+  urgent:     #FFB347;
+  black:      #000000;
+  red:        #FF1744;
+  green:      #6FE3A0;
+  yellow:     #FFB347;
+  blue:       #C4122F;
+  magenta:    #C4122F;
+  grey:       #D4A9A5;
+  cyan:       #FF5A47;  /* calculator result */
 }
